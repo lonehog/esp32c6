@@ -1,0 +1,21 @@
+## our target board is esp32c6(hp-core)
+idf_target:
+  - esp32c6
+# add for esp idf v6
+
+## add ens 160 and aht21 librarries as deps, using gits deps
+dependencies:
+  idf: ">=5.5.0"
+  # ENS160 Driver
+  esp_ens160:
+    git: https://github.com/K0I05/ESP32-S3_ESP-IDF_COMPONENTS.git
+    path: components/peripherals/i2c/esp_ens160
+
+  # AHT21 Driver
+  esp_ahtxx:
+    git: https://github.com/K0I05/ESP32-S3_ESP-IDF_COMPONENTS.git
+    path: components/peripherals/i2c/esp_ahtxx
+  
+  k0i05/esp_type_utils:
+    git: https://github.com/K0I05/ESP32-S3_ESP-IDF_COMPONENTS.git
+    path: components/utilities/esp_type_utils

@@ -1,0 +1,49 @@
+dependencies:
+  esp_ahtxx:
+    component_hash: c510763027058c3401f1b0040e8933a6794fd923011436739b445dca65bd4fa0
+    dependencies:
+    - name: idf
+      version: '>5.3.0'
+    - git: https://github.com/K0I05/ESP32-S3_ESP-IDF_COMPONENTS.git
+      name: k0i05/esp_type_utils
+      path: components/peripherals
+      version: 84b33baf8d2baad885359fd7561c6ea49dbae649
+    source:
+      git: https://github.com/K0I05/ESP32-S3_ESP-IDF_COMPONENTS.git
+      path: components/peripherals/i2c/esp_ahtxx
+      type: git
+    version: 84b33baf8d2baad885359fd7561c6ea49dbae649
+  esp_ens160:
+    component_hash: 4d25f8e49995362d127471354026577f7f80f0435168bed5f50afb9c95100e1c
+    dependencies:
+    - name: idf
+      version: '>5.3.0'
+    - git: https://github.com/K0I05/ESP32-S3_ESP-IDF_COMPONENTS.git
+      name: k0i05/esp_type_utils
+      path: components/peripherals
+      version: 84b33baf8d2baad885359fd7561c6ea49dbae649
+    source:
+      git: https://github.com/K0I05/ESP32-S3_ESP-IDF_COMPONENTS.git
+      path: components/peripherals/i2c/esp_ens160
+      type: git
+    version: 84b33baf8d2baad885359fd7561c6ea49dbae649
+  idf:
+    source:
+      type: idf
+    version: 6.0.0
+  k0i05/esp_type_utils:
+    component_hash: a50b75eececa02fb343a0ebf8d527f9b9ae70dc4dd407bb7f39cc0fa36eb323e
+    dependencies: []
+    source:
+      git: https://github.com/K0I05/ESP32-S3_ESP-IDF_COMPONENTS.git
+      path: components/utilities/esp_type_utils
+      type: git
+    version: 84b33baf8d2baad885359fd7561c6ea49dbae649
+direct_dependencies:
+- esp_ahtxx
+- esp_ens160
+- idf
+- k0i05/esp_type_utils
+manifest_hash: ca014c87960e8a827042d1761f5c0cbbc1f7e4c596603afd04b0cc35eaf3015b
+target: esp32c6
+version: 3.0.0
