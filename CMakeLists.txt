@@ -1,7 +1,8 @@
 cmake_minimum_required(VERSION 3.23)
 
-#added test dir 
-set(EXTRA_COMPONENT_DIRS "test")
+if(BUILD_TEST)
+  set(EXTRA_COMPONENT_DIRS "test")
+endif()
 
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 

@@ -2,7 +2,7 @@
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
-
+#include "air_quality_ml.h"
 
 static const char *TAG = "MAIN";
 
@@ -21,14 +21,25 @@ void app_main(void) {
     ens160_air_quality_data_t aqd;
     while (1) {
         if (read_room_data(aht, ens, &aqd, &temperature, &humidity) == ESP_OK) {
+           int quality = classify_air_quality(temperature, humidity, aqd.tvoc, aqd.eco2, aqd.uba_aqi);
+           const char* labels[] = {"CLEAN", "MODERATE", "POOR"};
+           
              // tiny Ui like maybe btop like
             ESP_LOGI(TAG, "╔══════════════════════════╗");
             ESP_LOGI(TAG, "  Temp     : %6.2f °C",      temperature);
             ESP_LOGI(TAG, "  Humidity : %6.2f %%RH",    humidity);
-            ESP_LOGI(TAG, "  AQI      :  %u  ",         aqd.uba_aqi);
+            ESP_LOGI(TAG, "  AQI      :  %u  ",          aqd.uba_aqi);
             ESP_LOGI(TAG, "  TVOC     :  %u ppb",       aqd.tvoc);
             ESP_LOGI(TAG, "  eCO2     :  %u ppm",       aqd.eco2);
+            ESP_LOGI(TAG, "  AI Stat  : [%s]",          labels[quality]);
             ESP_LOGI(TAG, "╚══════════════════════════╝");
+
+            /*
+            capture dataset via UART for training ml model
+            capture on laptop  for collection
+            printf("%0.2f,%0.2f,%u,%u,%u\n",temperature, humidity,
+                    aqd.tvoc, aqd.eco2, aqd.uba_aqi);
+            */
         } 
         else {
             ESP_LOGW(TAG, "Sensor read failed");
