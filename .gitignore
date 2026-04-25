@@ -1,6 +1,8 @@
 /datasheets
 **/build/
 /managed_components/
+sdkconfig
+sdkconfig.defaults
 sdkconfig.old
 **/.venv/
 

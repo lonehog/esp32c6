@@ -8,8 +8,8 @@ if(BUILD_TEST)
   )
 else()
   idf_component_register(
-      SRCS "main.c" "sensors.c" "air_quality_ml.c"
+      SRCS "main.c" "sensors.c" "air_quality_ml.c" "wifi.c" "influx.c"
       INCLUDE_DIRS "."
-      REQUIRES driver esp_ens160 esp_ahtxx
+      REQUIRES driver esp_ens160 esp_ahtxx esp_wifi esp_netif esp_http_client nvs_flash
   )
 endif()

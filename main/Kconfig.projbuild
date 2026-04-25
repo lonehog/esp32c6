@@ -1,0 +1,35 @@
+menu "WiFi"
+
+    config WIFI_SSID
+        string "WiFi SSID"
+        default "YOUR_WIFI_SSID"
+
+    config WIFI_PASSWORD
+        string "WiFi Password"
+        default "YOUR_WIFI_PASSWORD"
+
+endmenu
+
+menu "InfluxDB"
+
+    config INFLUX_URL
+        string "InfluxDB URL"
+        default "http://192.168.1.100:8086"
+
+    config INFLUX_TOKEN
+        string "InfluxDB API Token"
+        default "YOUR_INFLUX_TOKEN"
+
+    config INFLUX_ORG
+        string "InfluxDB Organization"
+        default "YOUR_INFLUX_ORG"
+
+    config INFLUX_BUCKET
+        string "InfluxDB Bucket"
+        default "YOUR_INFLUX_BUCKET"
+
+    config INFLUX_INTERVAL_MS
+        int "Push interval (ms)"
+        default 10000
+
+endmenu
